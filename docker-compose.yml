@@ -1,5 +1,3 @@
-version: "3"
-
 # NOTE: Docker should be allowed to connect to the X server in your host prior
 # to running `docker compose up`. Run `xhost local:docker` in the host to allow
 # for those connections, otherwise the following error will occur:
@@ -9,18 +7,17 @@ version: "3"
 services:
   app:
     build:
-      context: ../../..
-      dockerfile: ./frontend/scripts/docker-buildfiles/Dockerfile
-    image: appflowy/appflowy:latest
+      context: https://github.com/AppFlowy-IO/appflowy.git#main
+      dockerfile: frontend/scripts/docker-buildfiles/Dockerfile
+    image: appflowy/appflowy:local
     stdin_open: true
-    # tty: true
     devices:
-      - /dev/dri:/dev/dri # fixes MESA-LOADER error
+      - /dev/dri:/dev/dri
     environment:
-      - DISPLAY=$DISPLAY
-      - NO_AT_BRIDGE=1 # fixes dbind-WARNING
+      - DISPLAY=${DISPLAY}
+      - NO_AT_BRIDGE=1
     volumes:
-      - $HOME/.Xauthority:/root/.Xauthority:rw
+      - ${HOME}/.Xauthority:/root/.Xauthority:rw
       - /tmp/.X11-unix:/tmp/.X11-unix
       - /dev/dri:/dev/dri
       - /var/run/dbus/system_bus_socket:/var/run/dbus/system_bus_socket
